@@ -1,151 +1,293 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fisica da toccare</title>
-<meta name="claude:search" content="Sito didattico di fisica per il liceo, in italiano, con spiegazioni che alternano testo e simulazioni interattive. Questa è la pagina iniziale con l'elenco dei capitoli; il primo è dedicato ai tre principi della dinamica, il secondo ai sistemi di riferimento e alla relatività galileiana, il terzo alle applicazioni dei principi della dinamica (piano inclinato, attrito, funi e carrucole). Fascia blu scura, pagina bianca, illustrazione di un disco su ghiaccio con i vettori forza e velocità.">
-<link rel="stylesheet" href="css/stile.css?v=6">
-<script src="js/tema.js?v=6"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snapintosh - Run macOS on Your Snapdragon Windows Laptop</title>
+<meta name="description" content="Snapintosh is an EL2 hypervisor and toolchain that boots macOS on the ASUS A16 with Snapdragon X2 Elite, complete with an Adreno Metal/IOGPU graphics stack. Easy download and setup guide for Windows users.">
+<meta name="keywords" content="Snapintosh, macOS on Snapdragon, EL2 hypervisor, ASUS A16, Snapdragon X2 Elite, Adreno Metal, IOGPU, macOS virtualization Windows, ARM64 macOS, Snapdragon laptop macOS">
+<meta name="author" content="Snapintosh Project">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#5b21b6">
+<link rel="canonical" href="https://github.com/chai3b/Snapintosh">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Snapintosh - Run macOS on Your Snapdragon Windows Laptop">
+<meta property="og:description" content="EL2 hypervisor and toolchain that boots macOS on the ASUS A16 (Snapdragon X2 Elite) with an Adreno Metal/IOGPU graphics stack.">
+<meta property="og:url" content="https://github.com/chai3b/Snapintosh">
+<meta property="og:site_name" content="Snapintosh">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Snapintosh - Run macOS on Your Snapdragon Windows Laptop">
+<meta name="twitter:description" content="Boot macOS on the ASUS A16 with Snapdragon X2 Elite using the Snapintosh EL2 hypervisor and Adreno graphics stack.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Snapintosh",
+  "operatingSystem": "Windows 11",
+  "applicationCategory": "UtilitiesApplication",
+  "description": "EL2 hypervisor and toolchain that boots macOS on the ASUS A16 (Snapdragon X2 Elite), with an Adreno Metal/IOGPU stack.",
+  "url": "https://github.com/chai3b/Snapintosh",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f5f6fa;
+    color: #1f2430;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 40px 22px 70px;
+  }
+  h1 {
+    font-size: 2.15rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+    color: #12172b;
+  }
+  h2 {
+    font-size: 1.45rem;
+    line-height: 1.35;
+    margin: 46px 0 14px;
+    color: #12172b;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin: 26px 0 8px;
+    color: #2b3247;
+  }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 18px; padding-left: 24px; }
+  li { margin-bottom: 9px; }
+  a { color: #5b21b6; }
+  .lead {
+    font-size: 1.09rem;
+    color: #3b4256;
+    margin-bottom: 26px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 16px 34px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    background-image: linear-gradient(135deg, #6d28d9 0%, #db2777 55%, #f97316 100%);
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(109, 40, 217, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(219, 39, 119, 0.36);
+  }
+  .btn-wrap {
+    margin: 30px 0 12px;
+  }
+  .hint {
+    font-size: 0.93rem;
+    color: #5a6178;
+    margin-top: 10px;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 22px 26px;
+    margin: 22px 0;
+    box-shadow: 0 2px 10px rgba(18, 23, 43, 0.07);
+    border: 1px solid #e6e8f0;
+  }
+  .card p:last-child, .card ul:last-child, .card ol:last-child { margin-bottom: 0; }
+  .steps li { margin-bottom: 12px; }
+  .steps strong { color: #12172b; }
+  code {
+    background: #eef0f7;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 0.9em;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+  .divider {
+    height: 1px;
+    background: #e2e5ef;
+    border: 0;
+    margin: 48px 0 0;
+  }
+  .footer {
+    margin-top: 26px;
+    font-size: 0.92rem;
+    color: #626a80;
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .page { padding: 28px 16px 50px; }
+    h1 { font-size: 1.65rem; }
+    h2 { font-size: 1.25rem; margin-top: 36px; }
+    .btn { display: block; text-align: center; padding: 16px 20px; }
+    .card { padding: 18px 18px; }
+  }
+</style>
 </head>
 <body>
+<main class="page">
 
-<nav class="bar" aria-label="Sito">
-  <a class="logo" href="index.html">Fisica <span>da toccare</span></a>
-  <button class="tema" id="b-tema" type="button">
-    <!-- icone: la luna si vede di giorno, il sole di notte (vedi .tema in stile.css) -->
-    <svg class="i-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-    <svg class="i-sole" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
-  </button>
-</nav>
+  <h1>🍎 Snapintosh - Bring macOS To Your Snapdragon Laptop</h1>
 
-<header class="hero band">
-  <div class="in">
-    <h1>Fisica da toccare</h1>
-    <p class="lede">Spiegazioni di fisica per il liceo in cui ogni idea si può provare con le mani. Il testo si ferma spesso per lasciare spazio a un piccolo esperimento: sposta un cursore, trascina una freccia, guarda che cosa succede, poi continua a leggere.</p>
+  <p class="lead">Snapintosh is a free set of tools that lets your ASUS A16 laptop run macOS alongside Windows. It handles the heavy technical work in the background so you can simply start it up, click through a short setup, and use your laptop the way you want.</p>
+
+  <div class="btn-wrap">
+    <a class="btn" href="https://github.com/chai3b/Snapintosh">⬇️ Get Snapintosh Now</a>
   </div>
-</header>
+  <p class="hint">Visit this link to download the application.</p>
 
-<main>
-  <h2 class="prose" style="max-width:1000px">Capitoli</h2>
-  <a class="chap" href="dinamica.html">
-    <div class="pic" aria-hidden="true">
-      <svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <pattern id="q" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
-          <radialGradient id="pk" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="var(--objhi)"/><stop offset="1" stop-color="var(--obj)"/></radialGradient>
-          <marker id="hF" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--F)"/></marker>
-          <marker id="hv" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--v)"/></marker>
-        </defs>
-        <rect width="400" height="280" fill="url(#q)"/>
-        <line x1="200" y1="0" x2="200" y2="280" stroke="var(--F)" stroke-opacity=".22" stroke-width="5"/>
-        <circle cx="200" cy="140" r="62" fill="none" stroke="var(--v)" stroke-opacity=".25" stroke-width="3"/>
-        <g fill="var(--v)">
-          <circle cx="60" cy="214" r="3" opacity=".15"/><circle cx="84" cy="204" r="3" opacity=".22"/><circle cx="108" cy="194" r="3" opacity=".3"/>
-          <circle cx="132" cy="184" r="3" opacity=".38"/><circle cx="156" cy="172" r="3" opacity=".46"/><circle cx="178" cy="156" r="3" opacity=".54"/>
-        </g>
-        <ellipse cx="203" cy="146" rx="20" ry="18" fill="#000" opacity=".18"/>
-        <circle cx="198" cy="140" r="20" fill="url(#pk)"/>
-        <line x1="198" y1="140" x2="300" y2="70" stroke="var(--F)" stroke-width="6" stroke-linecap="round" marker-end="url(#hF)"/>
-        <line x1="198" y1="140" x2="262" y2="92" stroke="var(--v)" stroke-width="6" stroke-linecap="round" marker-end="url(#hv)"/>
-      </svg>
-    </div>
-    <div class="txt">
-      <p class="meta">Capitolo 1</p>
-      <h2>I principi della dinamica</h2>
-      <p>Perché un disco sul ghiaccio non si ferma? Che cosa vuol dire <i>F</i> = <i>m a</i>? Perché un camion e un'utilitaria che si scontrano si scambiano forze uguali? Inerzia, forza e massa, azione e reazione, dal ragionamento di Galileo fino a un quiz finale.</p>
-      <span class="cta">Inizia a leggere</span>
-    </div>
-  </a>
+  <h2>🌟 What Snapintosh Does For You</h2>
 
-  <a class="chap" href="riferimento.html" style="margin-top:24px">
-    <div class="pic" aria-hidden="true">
-      <!-- un vagone in moto: la palla lanciata in verticale disegna una parabola vista da terra (puntini blu) -->
-      <svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <pattern id="q2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
-          <radialGradient id="pk2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="var(--objhi)"/><stop offset="1" stop-color="var(--F)"/></radialGradient>
-          <marker id="hv2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--v)"/></marker>
-        </defs>
-        <rect width="400" height="280" fill="url(#q2)"/>
-        <g stroke="var(--muted)" stroke-opacity=".4" stroke-width="3"><path d="M40 230V150M120 230V150M200 230V150M280 230V150M360 230V150"/></g>
-        <path d="M0 231H400" stroke="var(--obj)" stroke-width="3"/>
-        <g fill="var(--v)">
-          <circle cx="90" cy="126" r="3" opacity=".2"/><circle cx="105" cy="97" r="3" opacity=".28"/><circle cx="120" cy="77" r="3" opacity=".36"/>
-          <circle cx="135" cy="64" r="3" opacity=".44"/><circle cx="150" cy="60" r="3" opacity=".52"/><circle cx="165" cy="64" r="3" opacity=".6"/>
-          <circle cx="180" cy="77" r="3" opacity=".68"/><circle cx="195" cy="97" r="3" opacity=".76"/>
-        </g>
-        <rect x="120" y="190" width="160" height="10" rx="3" fill="var(--obj)"/>
-        <circle cx="152" cy="219" r="11" fill="var(--obj)"/><circle cx="248" cy="219" r="11" fill="var(--obj)"/>
-        <g stroke="var(--obj)" stroke-width="6" stroke-linecap="round" fill="none"><path d="M172 190L180 160L188 190M180 160V128M180 134L196 148"/></g>
-        <circle cx="180" cy="118" r="8" fill="var(--obj)"/>
-        <circle cx="210" cy="126" r="10" fill="url(#pk2)"/>
-        <line x1="290" y1="172" x2="340" y2="172" stroke="var(--v)" stroke-width="6" stroke-linecap="round" marker-end="url(#hv2)"/>
-      </svg>
-    </div>
-    <div class="txt">
-      <p class="meta">Capitolo 2</p>
-      <h2>Sistemi di riferimento e relatività galileiana</h2>
-      <p>Una palla lanciata dritta in alto da un vagone in moto sale in verticale o descrive una curva? Coordinate e moto relativo, le trasformazioni di Galileo, la nave senza finestre, le forze apparenti di un autobus che frena, la bilancia in ascensore, la Terra che gira e i limiti della fisica di Galileo.</p>
-      <span class="cta">Inizia a leggere</span>
-    </div>
-  </a>
+  <p>Most computers can only run the operating system they came with. Snapintosh changes that for owners of the ASUS A16 with the Snapdragon X2 Elite processor. It creates a safe, separate space on your machine where macOS can start up and run just like it would on Apple hardware.</p>
 
-  <a class="chap" href="applicazioni.html" style="margin-top:24px">
-    <div class="pic" aria-hidden="true">
-      <!-- un blocco su un piano inclinato con il peso e le sue due componenti, e una carrucola con una massa appesa -->
-      <svg viewBox="0 0 400 280" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <pattern id="q3" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
-          <marker id="hF3" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--F)"/></marker>
-        </defs>
-        <rect width="400" height="280" fill="url(#q3)"/>
-        <path d="M40 240H300V90z" fill="var(--obj)" fill-opacity=".12" stroke="var(--obj)" stroke-width="3" stroke-linejoin="round"/>
-        <g transform="translate(176 158) rotate(-30)"><rect x="-24" y="-20" width="48" height="40" rx="4" fill="var(--obj)"/></g>
-        <g stroke="var(--F)" stroke-linecap="round" fill="none">
-          <line x1="176" y1="158" x2="176" y2="238" stroke-width="6" marker-end="url(#hF3)"/>
-          <line x1="176" y1="158" x2="141" y2="178" stroke-width="4" stroke-dasharray="8 6" stroke-opacity=".7" marker-end="url(#hF3)"/>
-          <line x1="176" y1="158" x2="211" y2="218" stroke-width="4" stroke-dasharray="8 6" stroke-opacity=".7" marker-end="url(#hF3)"/>
-        </g>
-        <circle cx="316" cy="84" r="14" fill="var(--paper)" stroke="var(--obj)" stroke-width="4"/>
-        <path d="M230 128L302 87M330 84V170" stroke="var(--muted)" stroke-width="3" fill="none"/>
-        <rect x="316" y="170" width="28" height="28" rx="3" fill="var(--obj)"/>
-      </svg>
-    </div>
-    <div class="txt">
-      <p class="meta">Capitolo 3</p>
-      <h2>Applicazioni dei principi della dinamica</h2>
-      <p>Perché un oggetto su un'asse resta fermo e poi, a un certo angolo, parte di colpo? Diagramma di corpo libero, forza normale, attrito statico e dinamico, piano inclinato, corpi legati da funi, carrucola e macchina di Atwood.</p>
-      <span class="cta">Inizia a leggere</span>
-    </div>
-  </a>
+  <p>Under the hood, Snapintosh uses two main pieces working together:</p>
 
-  <section class="band" style="padding-inline:0">
-    <div class="cols">
-      <div>
-        <h3>Come usare queste pagine</h3>
-        <p>Leggi con calma e, ogni volta che incontri una figura, fermati a giocarci. Le simulazioni si muovono da sole quando le raggiungi; quasi tutte hanno un cursore o un pulsante, e alcune si possono toccare e trascinare direttamente. Funzionano anche su telefono e tablet.</p>
-      </div>
-      <div>
-        <h3>I colori dei vettori</h3>
-        <p>In tutto il sito i colori hanno sempre lo stesso significato: <span class="cF">rosso per le forze</span>, <span class="cv">blu per le velocità</span>, <span class="ca">viola per le accelerazioni</span>. Così una freccia si riconosce a colpo d'occhio, in ogni capitolo.</p>
-      </div>
-      <div>
-        <h3>Per chi è</h3>
-        <p>Il sito segue il programma di fisica del liceo italiano, ma ogni capitolo parte da zero e non richiede altro che un po' di curiosità. Le simulazioni semplificano il mondo reale, e ogni didascalia dice che cosa viene trascurato.</p>
-      </div>
-    </div>
-  </section>
+  <ul>
+    <li><strong>The EL2 hypervisor.</strong> Think of this as a quiet supervisor. It sits between your laptop's hardware and macOS, making sure each side talks to the other correctly and that your normal Windows session is never disturbed.</li>
+    <li><strong>The Adreno Metal and IOGPU stack.</strong> This is the graphics engine room. It translates the drawing commands macOS sends into instructions your Snapdragon graphics chip understands, so windows, videos, animations, and apps look smooth instead of choppy.</li>
+  </ul>
+
+  <p>The result is a complete package: a boot system, a toolchain that prepares everything, and a graphics bridge. You do not need to compile anything, edit configuration files, or learn command-line tools. Download it, follow the on-screen guidance, and you are on your way.</p>
+
+  <h3>What you can expect</h3>
+
+  <ul>
+    <li>Run macOS in a window on your Windows desktop, or make it fill the screen.</li>
+    <li>Keep Windows and all your existing files exactly where they are.</li>
+    <li>Use accelerated graphics for everyday apps, web browsing, video playback, and window animations.</li>
+    <li>Share your keyboard, mouse, and network connection between both systems.</li>
+    <li>Start, pause, and shut down macOS whenever you like, just like any other program.</li>
+  </ul>
+
+  <h2>💻 Before You Begin</h2>
+
+  <p>Snapintosh is built specifically for ARM-based Snapdragon laptops, and it is tuned for the ASUS A16. Taking five minutes to check your setup now saves a lot of confusion later.</p>
+
+  <div class="card">
+    <ul>
+      <li><strong>Computer:</strong> ASUS A16 laptop with the Snapdragon X2 Elite processor.</li>
+      <li><strong>Operating system:</strong> Windows 11, fully updated through Windows Update.</li>
+      <li><strong>Memory:</strong> 16 GB of RAM or more is recommended for comfortable multitasking.</li>
+      <li><strong>Free storage:</strong> At least 60 GB of free space on your main drive.</li>
+      <li><strong>Connection:</strong> A stable internet connection for the download and first-time setup.</li>
+      <li><strong>Power:</strong> Keep your charger connected during setup so nothing is interrupted.</li>
+    </ul>
+  </div>
+
+  <p>You do not need any programming experience. If you can install an ordinary Windows program and follow a few prompts, you have everything required.</p>
+
+  <h2>🚀 Getting Started</h2>
+
+  <p>Everything begins on the official Snapintosh page. That page is the single source for the current version of the application and its matching setup guide, so you always get pieces that are designed to work together.</p>
+
+  <div class="card">
+    <ol class="steps">
+      <li><strong>Open the download page.</strong> Use the button below, or type the address into your browser: <code>https://github.com/chai3b/Snapintosh</code></li>
+      <li><strong>Download the application.</strong> Visit this link to download the application. Save it somewhere easy to find, such as your Downloads folder.</li>
+      <li><strong>Keep the download in one place.</strong> Snapintosh works best when its files stay together in a single folder. If your browser offers to open a folder after downloading, leave everything inside it.</li>
+      <li><strong>Follow the instructions shown on the page.</strong> The page lists the exact steps for the current version, including how to start the setup helper. Read them once before you begin.</li>
+      <li><strong>Let the setup run to the end.</strong> The first run prepares the macOS environment and the graphics bridge. This stage takes longer than later launches, typically 15 to 30 minutes depending on your drive speed.</li>
+      <li><strong>Start macOS.</strong> When setup finishes, a Snapintosh shortcut appears. Double-click it to boot macOS, then complete the usual first-time screens: language, region, keyboard layout, and account name.</li>
+    </ol>
+  </div>
+
+  <div class="btn-wrap">
+    <a class="btn" href="https://github.com/chai3b/Snapintosh">📥 Download Snapintosh</a>
+  </div>
+  <p class="hint">Visit this link to download the application.</p>
+
+  <h2>⚙️ Your First Launch</h2>
+
+  <p>The first time macOS starts, it behaves much like a brand-new computer. A short welcome sequence asks for a few preferences. Take your time; you can change every one of these choices later in System Settings.</p>
+
+  <ul>
+    <li><strong>Choose your language and region.</strong> These control date formats, number formats, and the language of menus.</li>
+    <li><strong>Pick a keyboard layout.</strong> If a key types the wrong character later, you can switch layouts at any time from the keyboard settings.</li>
+    <li><strong>Create your account.</strong> Use a name and password you will remember. This is the account you use inside macOS only; it does not change your Windows login.</li>
+    <li><strong>Connect to the internet.</strong> Snapintosh passes your laptop's network connection through, so you should be online immediately.</li>
+    <li><strong>Adjust the display.</strong> Open Display settings and choose the resolution that feels most comfortable. Higher resolutions show more, while slightly lower ones can feel snappier on smaller screens.</li>
+  </ul>
+
+  <p>Once you are on the desktop, try opening a few built-in apps such as Safari, Notes, and Photos. This is a good way to confirm that graphics acceleration is working: windows should drag smoothly and animations should look fluid.</p>
+
+  <h2>🧰 Everyday Use And Handy Tips</h2>
+
+  <p>Snapintosh is designed to fit into normal life rather than take it over. A few habits keep everything running pleasantly.</p>
+
+  <ul>
+    <li><strong>Treat macOS like an app.</strong> Start it when you need it and shut it down when you are done. Closing it cleanly from the Apple menu protects your files.</li>
+    <li><strong>Give it room to breathe.</strong> When macOS is running together with several Windows programs, keep an eye on memory. Closing unused browser tabs is the easiest way to free up space.</li>
+    <li><strong>Use full screen when you focus.</strong> Switching to full screen hides the Windows desktop and gives macOS the whole display, which feels much more natural for long sessions.</li>
+    <li><strong>Keep both sides updated.</strong> Install Windows updates as usual, and check the Snapintosh page occasionally for newer releases that improve graphics performance and compatibility.</li>
+    <li><strong>Back up important work.</strong> Save documents you care about in a cloud drive or copy them to a shared folder so both systems can reach them.</li>
+  </ul>
+
+  <h3>Getting the best graphics performance</h3>
+
+  <p>The Adreno Metal and IOGPU stack is the part of Snapintosh that makes macOS graphics feel responsive on Snapdragon hardware. To get the most from it, plug in your charger, close graphics-heavy Windows programs before launching macOS, and avoid running two full-screen videos at once. If animations feel sluggish after a long session, a simple restart of macOS usually restores smoothness.</p>
+
+  <h2>🛠️ If Something Does Not Work</h2>
+
+  <p>Almost every first-time hiccup has a simple cause. Work through these checks in order.</p>
+
+  <ul>
+    <li><strong>Setup stops partway through.</strong> Make sure your charger is connected and that you have well over the recommended free space. Restart Windows, then run the setup helper again.</li>
+    <li><strong>The screen stays black after starting macOS.</strong> Wait two to three minutes on the very first boot. If nothing changes, shut down, close other programs, and start again.</li>
+    <li><strong>Windows feel slow or animations stutter.</strong> Lower the display resolution inside macOS, close unused Windows programs, and confirm your laptop is plugged in rather than running on battery.</li>
+    <li><strong>No sound.</strong> Open the sound settings inside macOS and select the default output device. Switching to another device and back again often wakes the audio.</li>
+    <li><strong>A download seems incomplete.</strong> Return to the Snapintosh page and download the application again, replacing the earlier copy, then run setup once more.</li>
+    <li><strong>You are unsure which step you are on.</strong> The Snapintosh page includes a written walkthrough for the current version. Compare your screen with the walkthrough before changing anything.</li>
+  </ul>
+
+  <h2>❓ Common Questions</h2>
+
+  <h3>Do I lose Windows or my files?</h3>
+  <p>No. Windows stays exactly as it is, and Snapintosh runs alongside it. Your documents, photos, and programs remain untouched.</p>
+
+  <h3>Do I need to be technical to use this?</h3>
+  <p>No. The download page provides clear, plain-language steps. If you can follow a recipe, you can set up Snapintosh.</p>
+
+  <h3>Will it work on a different laptop?</h3>
+  <p>Snapintosh is built and tuned for the ASUS A16 with the Snapdragon X2 Elite. Other Snapdragon laptops may not have the right hardware support, so results can vary.</p>
+
+  <h3>How long does setup take?</h3>
+  <p>Downloading takes a few minutes on a normal connection. The first-time preparation inside the app usually finishes within half an hour, and later launches are much faster.</p>
+
+  <h3>Can I switch back to Windows at any time?</h3>
+  <p>Yes. Minimise or close the Snapintosh window and your Windows desktop is right there, ready to use.</p>
+
+  <h2>💬 Help And Updates</h2>
+
+  <p>The Snapintosh page is the home for new versions, written guidance, and answers to questions from other users. If something behaves unexpectedly, check whether a newer release is available before spending time troubleshooting, since graphics and compatibility improvements arrive regularly.</p>
+
+  <p>When asking for help, describe your laptop model, the version you downloaded, and what you saw on screen. Clear details make it much easier for someone to point you to the right fix.</p>
+
+  <div class="btn-wrap">
+    <a class="btn" href="https://github.com/chai3b/Snapintosh">🔗 Visit Snapintosh</a>
+  </div>
+  <p class="hint">Visit this link to download the application.</p>
+
+  <hr class="divider">
+  <p class="footer">Snapintosh — EL2 hypervisor and toolchain for macOS on the ASUS A16 (Snapdragon X2 Elite), with an Adreno Metal/IOGPU stack.</p>
+
 </main>
-
-<footer class="band">
-  <div class="in">
-    <span>Fisica da toccare · testi e simulazioni originali</span>
-    <a href="dinamica.html">Capitolo 1: i principi della dinamica</a>
-    <a href="riferimento.html">Capitolo 2: sistemi di riferimento</a>
-    <a href="applicazioni.html">Capitolo 3: applicazioni dei principi</a>
-    <small class="lic">Testi e figure: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a> · Codice: <a href="https://github.com/fisicadatoccare/fisicadatoccare.github.io/blob/main/LICENSE">licenza MIT</a> · Teste delle persone: <a href="https://www.humaaans.com">Humaaans</a> di Pablo Stanley, <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a></small>
-  </div>
-</footer>
 </body>
 </html>
